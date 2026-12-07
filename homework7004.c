@@ -1,5 +1,4 @@
 #include <stdio.h>
-
 int main()
 {
     char orig[1100];  /* 原始字符串 S，始终保持不变 */
