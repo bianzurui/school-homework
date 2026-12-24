@@ -1,37 +1,37 @@
-#include<stdio.h>
+#include <stdio.h>
+
 int main()
 {
-    int n,i,a[4],b[4],sum,tmp,t;
-    scanf("%d",&n);
-    for(i=0;i<n;i++)
+    int n, i, a[4], b[4], sum;
+    scanf("%d", &n);
+    for (i = 0; i < n; i++)
     {
-        scanf("%d %d %d %d",&a[0],&a[1],&a[2],&a[3]);
-        scanf("%d %d %d %d",&b[0],&b[1],&b[2],&b[3]);
-        scanf("%d",&sum);
-        for(int j=0;j<3;j++)
+        scanf("%d %d %d %d", &a[0], &a[1], &a[2], &a[3]);
+        scanf("%d %d %d %d", &b[0], &b[1], &b[2], &b[3]);
+        scanf("%d", &sum);
+
+        // 分别找两个队友的最大实力值（允许选同职业）
+        int max_a = a[0];
+        int max_b = b[0];
+        for (int j = 1; j < 4; j++)
         {
-            if(a[j+1]<a[j])
-            {
-                tmp=a[j];
-                a[j]=a[j+1];
-                a[j+1]=tmp;
-            }
-            if(b[j+1]<b[j])
-            {
-                tmp=b[j];
-                b[j]=b[j+1];
-                b[j+1]=tmp;
-            }
+            if (a[j] > max_a) max_a = a[j];
+            if (b[j] > max_b) max_b = b[j];
         }
-        t=sum-a[3]-b[3];
-        double q=t*1.0/10;
-        if(t<=160)
+
+        int t = sum - max_a - max_b;
+
+        if (t > 160)
         {
-            printf("%.1f\n",q);
+            printf("Sad\n");
         }
         else
         {
-            printf("Sad\n");
+            if (t < 30)
+            {
+                t = 30;
+            }
+            printf("%.1f\n", t * 0.1);
         }
     }
     return 0;
